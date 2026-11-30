@@ -1,0 +1,9 @@
+{
+  "name": "AniWaves for SkyStream",
+  "packageName": "com.skystream.aniwaves.repo",
+  "description": "SkyStream plugin repository for aniwaves.tv (anime streaming scraper).",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/cheepmenow/skystream-aniwaves/main/dist/plugins.json"
+  ]
+}
