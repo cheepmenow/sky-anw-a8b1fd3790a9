@@ -1,0 +1,17 @@
+{
+  "packageName": "com.skystream.aniwaves.provider",
+  "name": "AniWaves",
+  "version": 1,
+  "baseUrl": "https://aniwaves.tv",
+  "description": "Browse, search and stream anime from aniwaves.tv.",
+  "authors": [
+    "OpenCode"
+  ],
+  "languages": [
+    "en",
+    "id"
+  ],
+  "categories": [
+    "Anime"
+  ]
+}
