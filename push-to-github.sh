@@ -34,7 +34,7 @@ git config user.name "${GIT_AUTHOR_NAME:-OpenCode}"
 git config user.email "${GIT_AUTHOR_EMAIL:-opencode@localhost}"
 git add -A
 if ! git diff --cached --quiet; then
-  git commit -q -m "Add AniWaves SkyStream plugin"
+  git commit -q -m "Add AniWaves source"
 fi
 git branch -M main
 
@@ -52,5 +52,5 @@ git push -u origin main
 git remote set-url origin "$REPO_URL"
 
 echo
-echo "Selesai. URL repo.json untuk SkyStream:"
+echo "Selesai. URL repo.json:"
 echo "$RAW_BASE/repo.json"
