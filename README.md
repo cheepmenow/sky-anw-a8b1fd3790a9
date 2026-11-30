@@ -35,7 +35,7 @@ Fitur yang diimplementasikan:
 ### Opsi A — lewat repository (direkomendasikan)
 
 1. Upload folder ini ke GitHub (mis. `github.com/<user>/skystream-aniwaves`).
-2. Ganti `cheepmenow/skystream-aniwaves` di `repo.json` dan `package.json` dengan username & nama repo kamu.
+2. Nama repo sengaja dibuat acak agar URL tidak mudah ditebak. Jangan bagikan URL `repo.json` ke orang lain kalau plugin ini hanya untuk kamu sendiri. Kalau kamu fork repo ini, ganti `cheepmenow/sky-anw-a8b1fd3790a9` di `repo.json` dan `package.json` dengan username & nama repo kamu.
 3. GitHub Actions akan otomatis membuat `dist/plugins.json` dan `dist/com.skystream.aniwaves.provider.sky`.
    Atau jalankan manual:
 

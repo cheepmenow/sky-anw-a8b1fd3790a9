@@ -4,6 +4,6 @@
   "description": "SkyStream plugin repository for aniwaves.tv (anime streaming scraper).",
   "manifestVersion": 1,
   "pluginLists": [
-    "https://raw.githubusercontent.com/cheepmenow/skystream-aniwaves/main/dist/plugins.json"
+    "https://raw.githubusercontent.com/cheepmenow/sky-anw-a8b1fd3790a9/main/dist/plugins.json"
   ]
 }

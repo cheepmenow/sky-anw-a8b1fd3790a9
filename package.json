@@ -4,7 +4,7 @@
   "description": "SkyStream plugin repository for aniwaves.tv",
   "private": true,
   "scripts": {
-    "deploy": "skystream deploy -u https://raw.githubusercontent.com/cheepmenow/skystream-aniwaves/main/"
+    "deploy": "skystream deploy -u https://raw.githubusercontent.com/cheepmenow/sky-anw-a8b1fd3790a9/main/"
   },
   "devDependencies": {
     "skystream-extractors": "latest"
