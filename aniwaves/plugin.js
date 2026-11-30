@@ -181,6 +181,29 @@
         return out;
     }
 
+    /** Fetch several pages of a listing and deduplicate the results. */
+    async function fetchListing(path, pages, limit) {
+        var out = [];
+        var seen = {};
+        for (var p = 1; p <= pages; p++) {
+            var url = BASE + path + (p > 1 ? '/page/' + p : '');
+            var html = await getText(url);
+            var start = html.indexOf('id="list-items"');
+            var nav = html.indexOf('<nav class="navigation"', start >= 0 ? start : 0);
+            var chunk = start >= 0 ? html.slice(start, nav > start ? nav : start + 90000) : html;
+            var rows = parseGrid(chunk, limit);
+            if (!rows.length) break;
+            for (var i = 0; i < rows.length; i++) {
+                if (!seen[rows[i].url]) {
+                    seen[rows[i].url] = 1;
+                    out.push(rows[i]);
+                }
+            }
+            if (out.length >= limit) break;
+        }
+        return out.slice(0, limit);
+    }
+
     // ---------------------------------------------------------------- getHome
 
     async function getHome(cb) {
@@ -207,17 +230,26 @@
             }
             if (trending.length) data['Trending'] = trending;
 
-            var latest = parseGrid(sectionOf(html, '<section id="recent-update"'), 24);
+            // Full listing rows: fetch a few pages so each row is not tiny.
+            var latest = await fetchListing('/updated', 3, 30);
+            if (!latest.length) latest = parseGrid(sectionOf(html, '<section id="recent-update"'), 24);
             if (latest.length) data['Latest Episode'] = latest;
 
-            var tableLabels = { newest: 'New Release', added: 'New Added', completed: 'Just Completed' };
-            var tables = html.split('<section class="top-table" data-name="');
-            for (var t = 1; t < tables.length; t++) {
-                var key = tables[t].slice(0, tables[t].indexOf('"'));
-                var end = tables[t].indexOf('</section>');
-                var rows = parseGrid(tables[t].slice(0, end > 0 ? end : 30000), 16);
-                if (rows.length) data[tableLabels[key] || key] = rows;
-            }
+            var newest = await fetchListing('/newest', 3, 30);
+            if (!newest.length) newest = parseGrid(html, 20);
+            if (newest.length) data['New Release'] = newest;
+
+            var added = await fetchListing('/added', 3, 30);
+            if (added.length) data['New Added'] = added;
+
+            var completed = await fetchListing('/completed', 3, 30);
+            if (completed.length) data['Just Completed'] = completed;
+
+            var ongoing = await fetchListing('/ongoing', 2, 20);
+            if (ongoing.length) data['Ongoing'] = ongoing;
+
+            var movies = await fetchListing('/type/movies', 2, 20);
+            if (movies.length) data['Movies'] = movies;
 
             var top = parseGrid(sectionOf(html, '<section id="top-anime"'), 16);
             if (top.length) data['Top Anime'] = top;
