@@ -1,0 +1,4 @@
+node_modules/
+aniwaves/.build/
+*.log
+.DS_Store

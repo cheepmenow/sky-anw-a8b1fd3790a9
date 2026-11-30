@@ -1,0 +1,12 @@
+{
+  "name": "skystream-aniwaves",
+  "version": "1.0.0",
+  "description": "SkyStream plugin repository for aniwaves.tv",
+  "private": true,
+  "scripts": {
+    "deploy": "skystream deploy -u https://raw.githubusercontent.com/cheepmenow/skystream-aniwaves/main/"
+  },
+  "devDependencies": {
+    "skystream-extractors": "latest"
+  }
+}
