@@ -2,7 +2,7 @@
   {
     "packageName": "com.aniwaves.provider",
     "name": "AniWaves",
-    "version": 3,
+    "version": 4,
     "baseUrl": "https://aniwaves.tv",
     "description": "Browse and stream titles from aniwaves.tv.",
     "authors": [
