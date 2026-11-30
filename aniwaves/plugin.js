@@ -231,27 +231,69 @@
             if (trending.length) data['Trending'] = trending;
 
             // Full listing rows: fetch a few pages so each row is not tiny.
-            var latest = await fetchListing('/updated', 3, 30);
+            var latest = await fetchListing('/updated', 4, 40);
             if (!latest.length) latest = parseGrid(sectionOf(html, '<section id="recent-update"'), 24);
             if (latest.length) data['Latest Episode'] = latest;
 
-            var newest = await fetchListing('/newest', 3, 30);
+            var newest = await fetchListing('/newest', 4, 40);
             if (!newest.length) newest = parseGrid(html, 20);
             if (newest.length) data['New Release'] = newest;
 
-            var added = await fetchListing('/added', 3, 30);
+            var added = await fetchListing('/added', 4, 40);
             if (added.length) data['New Added'] = added;
 
-            var completed = await fetchListing('/completed', 3, 30);
+            var completed = await fetchListing('/completed', 4, 40);
             if (completed.length) data['Just Completed'] = completed;
 
-            var ongoing = await fetchListing('/ongoing', 2, 20);
+            var ongoing = await fetchListing('/ongoing', 3, 30);
             if (ongoing.length) data['Ongoing'] = ongoing;
 
-            var movies = await fetchListing('/type/movies', 2, 20);
+            var movies = await fetchListing('/type/movies', 3, 30);
             if (movies.length) data['Movies'] = movies;
 
-            var top = parseGrid(sectionOf(html, '<section id="top-anime"'), 16);
+            var tv = await fetchListing('/type/tv-series', 3, 30);
+            if (tv.length) data['TV Series'] = tv;
+
+            var ova = await fetchListing('/type/ova', 2, 20);
+            var ona = await fetchListing('/type/ona', 2, 20);
+            var shorts = [];
+            var seenShort = {};
+            var combined = ova.concat(ona);
+            for (var si = 0; si < combined.length; si++) {
+                if (!seenShort[combined[si].url]) {
+                    seenShort[combined[si].url] = 1;
+                    shorts.push(combined[si]);
+                }
+            }
+            if (shorts.length) data['OVA & ONA'] = shorts.slice(0, 40);
+
+            var az = [];
+            var seenAz = {};
+            var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+            for (var li = 0; li < letters.length; li++) {
+                var part = await fetchListing('/az-list/' + letters[li], 1, 20);
+                for (var pi = 0; pi < part.length; pi++) {
+                    if (!seenAz[part[pi].url]) {
+                        seenAz[part[pi].url] = 1;
+                        az.push(part[pi]);
+                    }
+                }
+                if (az.length >= 60) break;
+            }
+            if (az.length) data['A-Z Picks'] = az.slice(0, 60);
+
+            var genreDefs = [
+                ['action', 'Action'], ['adventure', 'Adventure'], ['comedy', 'Comedy'],
+                ['drama', 'Drama'], ['fantasy', 'Fantasy'], ['isekai', 'Isekai'],
+                ['romance', 'Romance'], ['sci-fi', 'Sci-Fi'], ['mystery', 'Mystery'],
+                ['mecha', 'Mecha'], ['music', 'Music'], ['sports', 'Sports']
+            ];
+            for (var gi = 0; gi < genreDefs.length; gi++) {
+                var g = await fetchListing('/genre/' + genreDefs[gi][0], 2, 20);
+                if (g.length) data[genreDefs[gi][1]] = g;
+            }
+
+            var top = parseGrid(sectionOf(html, '<section id="top-anime"'), 20);
             if (top.length) data['Top Anime'] = top;
 
             cb({ success: true, data: data });
