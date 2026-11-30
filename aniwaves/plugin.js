@@ -289,7 +289,7 @@
                 ['mecha', 'Mecha'], ['music', 'Music'], ['sports', 'Sports']
             ];
             for (var gi = 0; gi < genreDefs.length; gi++) {
-                var g = await fetchListing('/genre/' + genreDefs[gi][0], 2, 20);
+                var g = await fetchListing('/genre/' + genreDefs[gi][0], 6, 60);
                 if (g.length) data[genreDefs[gi][1]] = g;
             }
 
